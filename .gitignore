@@ -6,3 +6,5 @@
 # Git-cloned repos in repos/ (each is its own git repo)
 # Managed by /pull-all-repos and /add-repository — one entry per git repo.
 # Local (non-git) source folders in repos/ are NOT ignored — they are tracked by the root repo.
+repos/BMGT240IS_2027SPRING/
+repos/bmgt240is_2027spring_interactive_learning/

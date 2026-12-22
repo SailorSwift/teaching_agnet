@@ -11,7 +11,16 @@
 #   prefix:      Short prefix for the repo (optional, used in references)
 #   description: One-line summary (optional, auto-filled by /pull-all-repos)
 
-repos: []
+repos:
+  - name: BMGT240IS_2027SPRING
+    url: git@github.com:SailorSwift/BMGT240IS_2027SPRING.git
+    branch: main
+    description: BMGT 240IS course materials for Spring 2027 (syllabus, sessions, datasets, projects)
+
+  - name: bmgt240is_2027spring_interactive_learning
+    url: git@github.com:SailorSwift/bmgt240is_2027spring_interactive_learning.git
+    branch: main
+    description: Interactive learning site and class surveys for BMGT 240IS (GitHub Pages + Google Sheets)
   # Example entries — uncomment and modify:
   #
   # Git repo (cloned, gitignored, has its own git history):
