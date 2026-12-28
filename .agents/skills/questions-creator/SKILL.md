@@ -103,6 +103,21 @@ student handout from key).
 If the teacher wants a different location or format (docx, per-chapter file), follow
 their instruction.
 
+## Point values: 15 points per assignment / quiz
+
+Course rule (course-facts.md, Grading): Assignments 15% and in-class quizzes 15%
+of a 1000-point course. Every assignment and every quiz the teacher builds for this
+course totals **15 points**.
+
+- Default: **15 graded items × 1 point each** — the format Canvas imports cleanly
+  (whole-number points only; fractional points like 0.5 break the quiz total on import).
+- Stimulus/material blocks carry **0 points** and do not count toward the 15.
+- If the teacher asks for a different split (e.g., 5 items × 3 pts), honor it, but
+  keep points as whole numbers and verify the sum is exactly 15 before delivering.
+- After generating or editing any Canvas-ready question set, verify the item count and
+  the points sum from the actual file (never from memory) and report both.
+- Quiz counts and the drop rule are TBA in course-facts.md; do not invent them.
+
 ## Rules
 
 - Never fabricate dataset values. If a question needs a number, compute it from the
@@ -116,6 +131,11 @@ their instruction.
 
 ## Output template
 
+Every question gets a **title** — a short label naming the concept and data (e.g.
+"Elements, Variables & Observations — Smartphone Prices"). The title appears in the
+question list, in the answer key entry, and in the file's H1. Never ship an
+untitled question.
+
 ```markdown
 # <Topic> — Questions (<count>, <difficulty>)
 
@@ -124,10 +144,14 @@ Based on example: <one-line summary of the example question>
 
 ## Questions
 
+### Q1. <Question title> — <difficulty>
+
 1. <question text>
    <options if MC>
 
 ## Answer Key  (teacher copy — remove before distributing)
+
+### Q1. <Question title>
 
 1. **Answer:** <answer>
    **Work:** <computation>

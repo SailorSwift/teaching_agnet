@@ -36,6 +36,10 @@ missing, ask for that one and proceed with the other.
 
 ## Hard rules
 
+- **Every assignment and quiz totals 15 points** (course-facts.md: Assignments 15%,
+  quizzes 15% of 1000). Default to 15 graded items × 1 point; whole-number points
+  only (0.5 breaks Canvas imports). Stimulus blocks are 0 points. Verify the count
+  and sum from the file before delivering.
 - **Never invent data values.** Every number in a question or answer key must be
   computed from the actual dataset (run the computation in Python) or explicitly
   marked as illustrative.
@@ -53,6 +57,7 @@ missing, ask for that one and proceed with the other.
 2. Profile the dataset → real column names, units, ranges, oddities.
 3. Generate N questions mirroring the example, varying surface not structure.
 4. Compute every answer from the data; build MC distractors from real student errors.
-5. Write the file: questions first, answer key at the bottom in a clearly marked
-   teacher-only section.
+5. Write the file: every question gets a **title** (concept + data, e.g. "Elements,
+   Variables & Observations — Smartphone Prices"); questions first, answer key at the
+   bottom in a clearly marked teacher-only section, each key entry repeating its title.
 6. Report: file path, count, difficulty spread, which columns each question uses.
