@@ -21,6 +21,11 @@ repos:
     url: git@github.com:SailorSwift/bmgt240is_2027spring_interactive_learning.git
     branch: main
     description: Interactive learning site and class surveys for BMGT 240IS (GitHub Pages + Google Sheets)
+
+  - name: 2026Fall
+    type: local
+    gitignore: true
+    description: Fall 2026 course materials, reference only (contains student records, never commit)
   # Example entries — uncomment and modify:
   #
   # Git repo (cloned, gitignored, has its own git history):
