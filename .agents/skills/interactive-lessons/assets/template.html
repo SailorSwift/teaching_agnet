@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LESSON TITLE · BMGT 240IS</title>
+<link rel="stylesheet" href="kit/kit.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="course">BMGT 240IS · Business Analytics · Spring 2027</div>
+    <h1>LESSON TITLE</h1>
+    <p>ONE SENTENCE: the business question.</p>
+    <p><a href="../index.html">All activities</a></p>
+  </header>
+  <noscript><p class="card">This activity needs JavaScript. Turn it on in your browser, then reload.</p></noscript>
+  <nav class="stops" aria-label="Steps"></nav>
+
+  <!-- One section per idea. The step links build themselves from data-nav. -->
+  <section class="stop" id="guess" data-nav="Guess">
+    <h2>THE POINT OR QUESTION OF THIS STEP</h2>
+
+    <!-- data-mark="right" or "wrong". Leave it out when there is no single right answer. -->
+    <div class="card" data-predict data-unlocks="see">
+      <p class="q">What do you think will happen?</p>
+      <div class="choices">
+        <button data-mark="right" data-say="WHY IT IS RIGHT">OPTION A</button>
+        <button data-mark="wrong" data-say="WHAT THIS ANSWER MISSED">OPTION B</button>
+      </div>
+    </div>
+    <p class="locked" data-lock-for="see">Make your pick to see the data.</p>
+    <div class="reveal" id="see" hidden>
+      <div class="card">
+        <div id="chart"></div>
+        <div class="slider">
+          <label for="mean">Average <output for="mean"></output></label>
+          <input type="range" id="mean" min="40" max="60" value="50">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="takeaway">THE ONE SENTENCE TO REMEMBER.</p>
+  <footer>Source: WHERE THE NUMBERS COME FROM. Nothing you click is saved or sent.</footer>
+</div>
+<script src="kit/kit.js"></script>
+<script>
+K.slider("mean", function (m) {
+  K.curve("chart", {
+    label: "Normal curve with average " + m, from: 20, to: 80, max: 0.055, xticks: [20, 35, 50, 65, 80],
+    xaxis: "UNITS", series: [{ name: "Curve", fn: function (x) { return K.normPdf(x, m, 8); } }],
+    marks: [{ x: m, name: "average " + m }]
+  });
+});
+</script>
+</body>
+</html>

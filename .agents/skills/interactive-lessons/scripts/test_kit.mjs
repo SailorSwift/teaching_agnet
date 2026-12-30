@@ -1,0 +1,22 @@
+// Checks the kit's statistics against published values and Excel-style results. Usage: node test_kit.mjs <path to kit.js>
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+const K = createRequire(import.meta.url)(resolve(process.argv[2]));
+let bad = 0;
+const near = (name, got, want, tol = 1e-6) => { const ok = Math.abs(got - want) <= tol; if (!ok) bad++; console.log(`${ok ? "ok  " : "FAIL"} ${name}: ${got}`); };
+near("NORM.S.DIST(1.96)", K.normCdf(1.96), 0.9750021048517795, 1e-12);
+near("NORM.S.DIST(-2.92)", K.normCdf(-2.92), 0.0017501569286760, 1e-12);
+near("NORM.S.DIST(3.5)", K.normCdf(3.5), 0.9997673709209645, 1e-12);
+near("NORM.S.DIST(-6)", K.normCdf(-6), 9.865876450376946e-10, 1e-18);
+near("NORM.S.INV(.975)", K.normInv(0.975), 1.959963984540054, 1e-9);
+near("NORM.INV(.9,100,15)", K.normInv(0.9, 100, 15), 119.22327348316901, 1e-7);
+near("T.INV.2T(.05,63)", K.tInv(0.975, 63), 1.998340542, 1e-6);
+near("t .025, df 10", K.tInv(0.975, 10), 2.228138852, 1e-6);
+near("t .05, df 1", K.tInv(0.95, 1), 6.313751515, 1e-6);
+near("t cdf at 0", K.tCdf(0, 8), 0.5, 1e-12);
+near("t cdf, df 1 at 1", K.tCdf(1, 1), 0.75, 1e-9);
+near("STDEV.S", K.sd([2, 5, 6, 7, 8, 8, 8, 8, 8, 8, 9]), 2, 1e-12);
+near("QUARTILE.EXC Q1", K.percentile([1, 2, 3, 4, 5, 6, 7, 8], 0.25), 2.25, 1e-12);
+const r = K.rng(240), x = Array.from({ length: 100000 }, () => K.randNorm(r, 50, 8));
+near("simulated mean near 50", K.mean(x), 50, 0.15); near("simulated sd near 8", K.sd(x), 8, 0.1);
+console.log(bad ? `${bad} FAILED` : "all passed"); process.exit(bad ? 1 : 0);

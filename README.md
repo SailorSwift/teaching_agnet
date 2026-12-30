@@ -29,6 +29,7 @@ One outer repo pulls in all course-related repos under `repos/`, so an AI agent 
 | `bmgt-240is` | Course agent — syllabus, attendance, dates, grading. Reads `Syllabus/course-facts.md` as the single source of truth |
 | `questions-creator` | Builds new exam/practice questions modeled on an example, grounded in a real dataset |
 | `msu-slides` | Builds PowerPoint decks on the official Montana State template and checks decks against MSU brand rules |
+| `interactive-lessons` | Builds interactive teaching pages for the class site and tests them on phone, laptop and projector sizes |
 | `/pull-all-repos` | Clone/pull all repos, regenerate `repos/repos.md` |
 | `/create-plan` + `/implement-plan` | Plan-first workflow: plan with steps and pseudocode, then execute and check off |
 | `/commit-all-repos` | Commit and push each sub-repo, then the root workspace |
